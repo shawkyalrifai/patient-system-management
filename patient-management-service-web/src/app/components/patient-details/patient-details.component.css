@@ -107,7 +107,7 @@ h3 {
 }
 
 .delete-btn { background-color: #dc3545; color: white; }
-
+.edit-btn{ background-color: #28a745; color: white; }
 /* Reusing pagination styles from patient-list.component.css */
 .pagination-controls {
   display: flex;

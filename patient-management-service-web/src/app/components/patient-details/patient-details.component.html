@@ -64,6 +64,7 @@
           <span class="status-badge" [ngClass]="getAppointmentStatusClass(appt.status)">{{ appt.status }}</span>
         </td>
         <td *ngIf="isAdmin" class="action-buttons">
+          <button class="btn btn-sm edit-btn" [routerLink]="['/appointments/edit', appt.id]" title="Edit Appointment">Edit</button>
           <button class="btn btn-sm delete-btn" (click)="deleteAppointment(appt.id)">Delete</button>
         </td>
       </tr>

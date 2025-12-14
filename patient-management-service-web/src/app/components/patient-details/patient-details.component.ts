@@ -8,6 +8,7 @@ import {AppointmentStatus} from "../../models/appointment-status";
 import {PatientService} from "../../services/patient.service";
 import {AppointmentService} from "../../services/appointment.service";
 import {AuthService} from "../../services/auth.service";
+import {AppointmentFormComponent} from "../appointment-form/appointment-form.component";
 
 
 @Component({
@@ -102,7 +103,7 @@ export class PatientDetailsComponent implements OnInit {
     }
     this.appointmentService.deleteAppointment(id).subscribe({
       next: () => {
-        this.loadAppointments(); // Reload the appointment list
+        this.loadAppointments();
       },
       error: (err) => {
         alert('Failed to delete appointment.');
@@ -117,6 +118,11 @@ export class PatientDetailsComponent implements OnInit {
       case AppointmentStatus.SCHEDULED: return 'status-scheduled';
       case AppointmentStatus.CANCELLED: return 'status-cancelled';
       default: return '';
+    }
+  }
+  editAppointment(id: number | undefined): void {
+    if (id) {
+      this.router.navigate(['/appointments/edit',id]);
     }
   }
 }

@@ -12,6 +12,7 @@ import { PatientFormComponent } from './components/patient-form/patient-form.com
 import { PatientListComponent } from './components/patient-list/patient-list.component';
 import { AppointmentFormComponent } from './components/appointment-form/appointment-form.component';
 import {TokenInterceptorProvider} from "./core/auth/token.interceptor";
+import { AppointmentEditComponent } from './components/appointment-edit/appointment-edit.component';
 
 @NgModule({
   declarations: [
@@ -21,7 +22,8 @@ import {TokenInterceptorProvider} from "./core/auth/token.interceptor";
     PatientDetailsComponent,
     PatientFormComponent,
     PatientListComponent,
-    AppointmentFormComponent
+    AppointmentFormComponent,
+    AppointmentEditComponent
   ],
   imports: [
     BrowserModule,

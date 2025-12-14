@@ -10,11 +10,13 @@ import {PatientListComponent} from "./components/patient-list/patient-list.compo
 import { AppointmentFormComponent } from "./components/appointment-form/appointment-form.component";
 import {AdminGuard} from "./core/auth/admin.guard";
 import {RegisterComponent} from "./components/register/register.component";
+import {AppointmentEditComponent} from "./components/appointment-edit/appointment-edit.component";
 
 const routes: Routes = [
 
   { path: 'login', component: LoginComponent },
   { path: 'register', component: RegisterComponent },
+
   {
     path: 'patients',
     component: PatientListComponent,
@@ -32,21 +34,20 @@ const routes: Routes = [
   },
 
   {
+    path: 'appointments/new/:patientId',
+    component: AppointmentFormComponent,
+    canActivate: [AuthGuard, AdminGuard]
+  },
+  {
+    path: 'appointments/edit/:appointmentId',
+    component: AppointmentEditComponent,
+    canActivate: [AuthGuard, AdminGuard]
+  },
+
+  {
     path: 'patients/:id',
     component: PatientDetailsComponent,
     canActivate: [AuthGuard],
-    children: [
-      {
-        path: 'appointments/new',
-        component: AppointmentFormComponent,
-        canActivate: [AuthGuard, AdminGuard]
-      },
-      {
-        path: 'appointments/edit/:appointmentId',
-        component: AppointmentFormComponent,
-        canActivate: [AuthGuard, AdminGuard]
-      },
-    ]
   },
 
   { path: '**', redirectTo: 'patients' }
