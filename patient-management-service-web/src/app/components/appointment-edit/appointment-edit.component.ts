@@ -10,7 +10,6 @@ import {Appointment} from "../../models/appointment";
   styleUrls: ['./appointment-edit.component.css']
 })
 export class AppointmentEditComponent implements OnInit {
-
   appointmentForm!: FormGroup;
   appointmentId!: number;
   loading = true;
@@ -27,6 +26,7 @@ export class AppointmentEditComponent implements OnInit {
 
   ngOnInit(): void {
     const idParam = this.route.snapshot.paramMap.get('appointmentId');
+
     if (idParam) {
       this.appointmentId = +idParam;
       this.loadAppointmentData(this.appointmentId);
@@ -34,7 +34,6 @@ export class AppointmentEditComponent implements OnInit {
       this.router.navigate(['/patients']);
     }
   }
-
   private loadAppointmentData(id: number): void {
     this.appointmentService.getAppointmentById(id).subscribe({
       next: (data: Appointment) => {
@@ -50,16 +49,22 @@ export class AppointmentEditComponent implements OnInit {
   }
 
   private initForm(appointment: Appointment): void {
+    this.patientIdForNavigation = appointment.patientId;
 
     this.appointmentForm = this.fb.group({
       id: [appointment.id],
       patientId: [appointment.patientId, Validators.required],
-
-      appointmentDate: [appointment.appointmentDate, Validators.required],
+      appointmentDate: [this.formatDateForInput(appointment.appointmentDate), Validators.required],
 
       reason: [appointment.reason, [Validators.required, Validators.minLength(5)]],
       status: [appointment.status, Validators.required],
     });
+  }
+
+  private formatDateForInput(isoDateString: string): string {
+    if (!isoDateString) return '';
+
+    return isoDateString.substring(0, 16);
   }
 
   onSubmit(): void {
@@ -69,19 +74,18 @@ export class AppointmentEditComponent implements OnInit {
     }
 
     this.submissionError = null;
+
     const updatedData: Appointment = this.appointmentForm.value;
 
     this.appointmentService.updateAppointment(this.appointmentId, updatedData).subscribe({
       next: (res) => {
         alert('Appointment updated successfully!');
-
-        // FIX: Navigate back to the Patient Details page using the stored patientIdForNavigation
         this.router.navigate(['/patients', this.patientIdForNavigation]);
       },
       error: (err) => {
         console.error('Update failed:', err);
-        this.submissionError = 'Failed to update appointment. Check permissions.';
+        this.submissionError = 'Failed to update appointment. Check permissions and server logs.';
       }
     });
-  }
-}
+
+  }}

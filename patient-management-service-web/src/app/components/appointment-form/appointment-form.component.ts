@@ -62,7 +62,6 @@ export class AppointmentFormComponent implements OnInit {
     });
   }
   private loadAppointment(id: number): void {
-    // ...
     this.appointmentService.getAppointmentById(id).subscribe({
       next: (appointment) => {
         this.appointmentForm.patchValue({

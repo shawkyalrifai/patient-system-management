@@ -9,6 +9,7 @@ import {PatientService} from "../../services/patient.service";
 import {AppointmentService} from "../../services/appointment.service";
 import {AuthService} from "../../services/auth.service";
 import {AppointmentFormComponent} from "../appointment-form/appointment-form.component";
+import {FormGroup} from "@angular/forms";
 
 
 @Component({
@@ -19,7 +20,11 @@ import {AppointmentFormComponent} from "../appointment-form/appointment-form.com
 export class PatientDetailsComponent implements OnInit {
   patientId!: number;
   patient!: Patient;
-
+  public patientIdForNavigation!: number;
+  appointmentForm!: FormGroup;
+  appointmentId!: number;
+  loading = true;
+  submissionError: string | null = null;
   appointmentsResponse!: AppointmentSearchResponse;
   appointments: Appointment[] = [];
 
@@ -50,6 +55,7 @@ export class PatientDetailsComponent implements OnInit {
       this.loadPatientDetails();
       this.loadAppointments();
     });
+
   }
 
   loadPatientDetails(): void {

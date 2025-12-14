@@ -38,16 +38,19 @@ const routes: Routes = [
     component: AppointmentFormComponent,
     canActivate: [AuthGuard, AdminGuard]
   },
-  {
-    path: 'appointments/edit/:appointmentId',
-    component: AppointmentEditComponent,
-    canActivate: [AuthGuard, AdminGuard]
-  },
+  // {
+  //   path: 'appointments/edit/:appointmentId',
+  //   component: AppointmentEditComponent,
+  //   // canActivate: [AuthGuard, AdminGuard]
+  // },
 
   {
-    path: 'patients/:id',
-    component: PatientDetailsComponent,
-    canActivate: [AuthGuard],
+    path: 'patients/:id', component: PatientDetailsComponent, canActivate: [AuthGuard],
+    children: [
+      { path: 'appointments/new', component: AppointmentFormComponent, canActivate: [AuthGuard, AdminGuard] },
+      {path: 'appointments/:appointmentId/edit', component: AppointmentEditComponent
+      }
+    ]
   },
 
   { path: '**', redirectTo: 'patients' }

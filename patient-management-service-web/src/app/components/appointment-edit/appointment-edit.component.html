@@ -23,23 +23,23 @@
     <input type="hidden" formControlName="patientId">
 
     <div class="form-group">
-      <label for="date">Appointment Date</label>
+      <label for="appointmentDate">Appointment Date/Time</label>
       <input
-        id="date"
+        id="appointmentDate"
         type="datetime-local"
-        formControlName="date"
+        formControlName="appointmentDate"
         class="form-control"
       >
       <div
-        *ngIf="appointmentForm.get('date')?.invalid && appointmentForm.get('date')?.touched"
+        *ngIf="appointmentForm.get('appointmentDate')?.invalid && appointmentForm.get('appointmentDate')?.touched"
         class="validation-error"
       >
-        Appointment Date is required.
+        Appointment Date/Time is required.
       </div>
     </div>
 
     <div class="form-group">
-      <label for="reason">Reason</label>
+      <label for="reason">Reason for Visit</label>
       <textarea
         id="reason"
         formControlName="reason"
@@ -74,7 +74,12 @@
       <button type="submit" [disabled]="appointmentForm.invalid" class="btn primary-btn">
         Save Changes
       </button>
-      <button type="button" (click)="router.navigate(['/patients', appointmentForm.get('patientId')?.value])" class="btn secondary-btn">
+
+      <button
+        type="button"
+        (click)="router.navigate(['/patients', patientIdForNavigation])"
+        class="btn secondary-btn"
+      >
         Cancel
       </button>
     </div>
