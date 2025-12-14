@@ -1,0 +1,91 @@
+<div class="details-container">
+
+  <div *ngIf="errorMessage" class="alert error-alert">{{ errorMessage }}</div>
+  <div *ngIf="loadingPatient" class="loading-indicator">Loading patient details...</div>
+
+  <div *ngIf="patient" class="patient-header">
+    <h1>{{ patient.firstName }} {{ patient.lastName }}</h1>
+    <div *ngIf="isAdmin" class="action-buttons">
+      <button class="btn primary-btn edit-btn" (click)="editPatient()">Edit Patient</button>
+    </div>
+  </div>
+
+  <div *ngIf="patient" class="patient-details-card">
+    <div class="detail-group">
+      <label>Email:</label>
+      <span>{{ patient.email }}</span>
+    </div>
+    <div class="detail-group">
+      <label>Phone:</label>
+      <span>{{ patient.phone }}</span>
+    </div>
+    <div class="detail-group">
+      <label>Date of Birth:</label>
+      <span>{{ patient.dateOfBirth | date }}</span>
+    </div>
+    <div class="detail-group">
+      <label>Patient ID:</label>
+      <span>{{ patient.id }}</span>
+    </div>
+  </div>
+
+  <hr>
+
+  <div class="appointments-section">
+    <div class="appointments-header">
+      <h3>Appointments</h3>
+      <div *ngIf="isAdmin" class="appointments-actions">
+        <button
+          class="btn primary-btn"
+          [routerLink]="['appointments', 'new']"
+        >
+          + Schedule New Appointment
+        </button>
+      </div>
+    </div>
+    <div *ngIf="loadingAppointments" class="loading-indicator">Loading appointments...</div>
+
+    <div *ngIf="loadingAppointments" class="loading-indicator">Loading appointments...</div>
+
+    <table *ngIf="!loadingAppointments && appointments.length > 0" class="data-table">
+      <thead>
+      <tr>
+        <th>Date</th>
+        <th>Reason</th>
+        <th>Status</th>
+        <th *ngIf="isAdmin">Actions</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr *ngFor="let appt of appointments">
+        <td>{{ appt.appointmentDate | date:'medium' }}</td>
+        <td>{{ appt.reason }}</td>
+        <td>
+          <span class="status-badge" [ngClass]="getAppointmentStatusClass(appt.status)">{{ appt.status }}</span>
+        </td>
+        <td *ngIf="isAdmin" class="action-buttons">
+          <button class="btn btn-sm delete-btn" (click)="deleteAppointment(appt.id)">Delete</button>
+        </td>
+      </tr>
+      </tbody>
+    </table>
+
+    <div *ngIf="!loadingAppointments && appointments.length === 0" class="empty-state">
+      This patient has no recorded appointments.
+    </div>
+
+    <div
+      *ngIf="appointmentsResponse && appointmentsResponse.totalPages > 1"
+      class="pagination-controls"
+    >
+      <button class="btn pagination-btn" [disabled]="currentPage === 0" (click)="setAppointmentPage(currentPage - 1)">
+        Previous
+      </button>
+      <span class="page-info">Page {{ appointmentsResponse.number + 1 }} of {{ appointmentsResponse.totalPages }}</span>
+      <button class="btn pagination-btn" [disabled]="appointmentsResponse.last" (click)="setAppointmentPage(currentPage + 1)">
+        Next
+      </button>
+    </div>
+  </div>
+</div>
+<router-outlet></router-outlet>

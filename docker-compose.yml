@@ -1,0 +1,56 @@
+version: '3.8'
+services:
+  db:
+    image: mysql:8.0
+    container_name: pms-db
+    environment:
+      # Sets the password for the root user, which the backend uses
+      MYSQL_ROOT_PASSWORD: 682000
+      # Creates the initial database needed by the backend
+      MYSQL_DATABASE: patientsystem
+    ports:
+      - "3307:3306" # Maps HOST port 3307 to CONTAINER port 3306
+    volumes:
+      - db-data:/var/lib/mysql # CRITICAL: Ensures data is persisted across restarts
+    restart: always
+
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p682000"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+  backend:
+    build:
+      context: ./patient-management-service
+      dockerfile: Dockerfile
+    container_name: pms-backend
+    ports:
+      - "8080:8080"
+    environment:
+      # The correct URL using the service name 'db' (not localhost)
+      SPRING_DATASOURCE_URL: jdbc:mysql://db:3306/patientsystem?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: 682000
+      SPRING_JPA_HIBERNATE_DDL_AUTO: update
+      SERVER_PORT: 8080
+
+    depends_on:
+      db:
+        condition: service_healthy # Ensures backend waits until DB is ready
+    restart: on-failure
+
+  frontend:
+    build:
+      context: ./patient-management-service-web
+      dockerfile: Dockerfile
+    container_name: pms-frontend
+    ports:
+      - "4200:80"
+    depends_on:
+      - backend # Waits for the backend API to be available
+    restart: always
+
+volumes:
+  db-data:

@@ -1,0 +1,65 @@
+<div class="form-container">
+  <h2>{{ isEditMode ? 'Edit Appointment' : 'Schedule New Appointment' }}</h2>
+  <h4 class="patient-id">Patient ID: {{ patientId }}</h4>
+
+  <form [formGroup]="appointmentForm" (ngSubmit)="onSubmit()">
+
+    <div class="form-group">
+      <label for="appointmentDate">Appointment Date:</label>
+      <input
+        type="date"
+        id="appointmentDate"
+        formControlName="appointmentDate"
+        [ngClass]="{'is-invalid': f['appointmentDate'].invalid && f['appointmentDate'].touched}"
+      />
+      <div *ngIf="f['appointmentDate'].errors && f['appointmentDate'].touched" class="error-message">
+        <span *ngIf="f['appointmentDate'].errors['required']">Date is required.</span>
+        <span *ngIf="f['appointmentDate'].errors['dateInFuture']">
+          Date must be in the future for Scheduled appointments.
+        </span>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="reason">Reason for Visit:</label>
+      <textarea
+        id="reason"
+        formControlName="reason"
+        rows="4"
+        [ngClass]="{'is-invalid': f['reason'].invalid && f['reason'].touched}"
+      ></textarea>
+      <div *ngIf="f['reason'].errors && f['reason'].touched" class="error-message">
+        <span *ngIf="f['reason'].errors['required']">Reason is required.</span>
+        <span *ngIf="f['reason'].errors['minlength']">
+          Reason must be at least 5 characters long.
+        </span>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="status">Status:</label>
+      <select
+        id="status"
+        formControlName="status"
+        [ngClass]="{'is-invalid': f['status'].invalid && f['status'].touched}"
+      >
+        <option *ngFor="let status of appointmentStatuses" [ngValue]="status">{{ status }}</option>
+      </select>
+      <div *ngIf="f['status'].errors && f['status'].touched" class="error-message">
+        <span *ngIf="f['status'].errors['required']">Status is required.</span>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" [disabled]="appointmentForm.invalid || loading" class="btn primary-btn">
+        <span *ngIf="loading" class="spinner-border spinner-border-sm"></span>
+        {{ isEditMode ? 'Save Changes' : 'Create Appointment' }}
+      </button>
+      <button type="button" (click)="router.navigate(['/patients', patientId])" class="btn secondary-btn">
+        Cancel
+      </button>
+    </div>
+  </form>
+
+  <div *ngIf="loading" class="loading-overlay">Saving...</div>
+</div>

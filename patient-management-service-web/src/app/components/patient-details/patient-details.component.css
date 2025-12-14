@@ -1,0 +1,119 @@
+/* src/app/pages/patient-details/patient-details.component.css */
+.details-container {
+  padding: 30px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+/* --- Patient Header --- */
+.patient-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+  border-bottom: 2px solid #eee;
+  padding-bottom: 10px;
+}
+
+h1 {
+  font-size: 2em;
+  color: #007bff;
+}
+
+/* --- Details Card --- */
+.patient-details-card {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px 40px;
+  padding: 20px;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.detail-group label {
+  font-weight: 600;
+  color: #555;
+  display: block;
+  margin-bottom: 5px;
+}
+
+.detail-group span {
+  color: #333;
+  font-size: 1.1em;
+}
+
+hr {
+  margin: 40px 0;
+  border: 0;
+  border-top: 1px solid #ccc;
+}
+
+/* --- Appointments Section --- */
+.appointments-section {
+  padding: 0;
+}
+
+.appointments-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+h3 {
+  color: #333;
+}
+
+/* --- Appointment Table (Reusing list styles) --- */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+}
+
+.data-table th, .data-table td {
+  padding: 12px 15px;
+  text-align: left;
+  border-bottom: 1px solid #f2f2f2;
+}
+
+.data-table th {
+  background-color: #f8f8f8;
+  color: #555;
+}
+
+/* --- Status Badges --- */
+.status-badge {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 0.8em;
+  font-weight: 600;
+}
+
+.status-scheduled { background-color: #ffc107; color: #856404; } /* Yellow/Orange */
+.status-completed { background-color: #28a745; color: white; } /* Green */
+.status-cancelled { background-color: #dc3545; color: white; } /* Red */
+
+/* Reusing list button styles */
+.action-buttons button {
+  margin-right: 8px;
+  padding: 5px 10px;
+  font-size: 0.85em;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.delete-btn { background-color: #dc3545; color: white; }
+
+/* Reusing pagination styles from patient-list.component.css */
+.pagination-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 25px;
+  gap: 15px;
+}
+/* Reusing shared styles (btn, primary-btn, etc.) is highly recommended in a global stylesheet */

@@ -1,0 +1,80 @@
+<div class="container">
+
+  <header class="header">
+    <h2>Patient Registry</h2>
+    <div class="header-actions">
+      <button
+        class="btn-secondary logout-btn"
+        (click)="onLogout()"
+      >
+        Logout
+      </button>
+
+      <button
+        *ngIf="isAdmin"
+        class="btn-export"
+        (click)="exportReport()"
+      >
+        Export CSV
+      </button>
+      <button *ngIf="isAdmin" class="btn-primary" routerLink="/patients/new">
+        + Add Patient
+      </button>
+    </div>
+  </header>
+
+  <!-- Search -->
+  <div class="search-bar">
+    <input type="text" placeholder="Search by name or email..." [(ngModel)]="searchTerm" (keyup.enter)="search()" />
+    <button class="btn-secondary" (click)="search()">Search</button>
+  </div>
+
+  <!-- Loading -->
+  <div *ngIf="loading" class="loading">
+    <div class="spinner"></div>
+    <p>Loading patients...</p>
+  </div>
+
+  <!-- Table -->
+  <div *ngIf="!loading && patients.length > 0" class="table-container">
+    <table>
+      <thead>
+      <tr>
+        <th>ID</th>
+        <th (click)="sortBy('lastName')" class="sortable">Name</th>
+        <th (click)="sortBy('dateOfBirth')" class="sortable">DOB</th>
+        <th>Email</th>
+        <th>Phone</th>
+        <th>Actions</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr *ngFor="let patient of patients">
+        <td>{{ patient.id }}</td>
+        <td>{{ patient.lastName }}, {{ patient.firstName }}</td>
+        <td>{{ patient.dateOfBirth | date }}</td>
+        <td>{{ patient.email }}</td>
+        <td>{{ patient.phone }}</td>
+        <td>
+          <button class="btn-view" (click)="viewDetails(patient.id)">View</button>
+          <button *ngIf="isAdmin" class="btn-edit" (click)="editPatient(patient.id)">Edit</button>
+          <button *ngIf="isAdmin" class="btn-delete" (click)="deletePatient(patient.id)">Delete</button>
+        </td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Empty State -->
+  <div *ngIf="!loading && patients.length === 0" class="empty-state">
+    <p>No patients found matching your criteria.</p>
+  </div>
+
+  <!-- Pagination -->
+  <nav *ngIf="patientsResponse && patientsResponse.totalPages > 1" class="pagination">
+    <button [disabled]="currentPage === 0" (click)="setPage(currentPage - 1)">Previous</button>
+    <span>Page {{ patientsResponse.number + 1 }} of {{ patientsResponse.totalPages }}</span>
+    <button [disabled]="patientsResponse.last" (click)="setPage(currentPage + 1)">Next</button>
+  </nav>
+
+</div>
